@@ -115,7 +115,7 @@ class TestItemPricing(unittest.TestCase):
 
 	def test_multiple_active_prices_require_item_price_editor(self):
 		context = price_context(self.item)
-		frappe.get_doc(
+		price = frappe.get_doc(
 			{
 				"doctype": "Item Price",
 				"item_code": self.item.name,
@@ -124,12 +124,22 @@ class TestItemPricing(unittest.TestCase):
 				"price_list_rate": 300,
 				"valid_from": "2020-01-01",
 			}
-		).insert()
+		)
+		with self.assertRaisesRegex(frappe.ValidationError, "Selling price dates overlap"):
+			price.insert()
+
+		# Simulate an overlap already stored before the date guard was installed.
+		price.db_insert()
 		doc = self.load()
 		self.assertTrue(doc.get_onload("selling_price").error)
 		doc.standard_rate = 999
 		with self.assertRaises(frappe.ValidationError):
 			doc.save()
+
+		price = frappe.get_doc("Item Price", price.name)
+		price.valid_upto = frappe.utils.add_days(frappe.utils.nowdate(), -1)
+		price.save()
+		self.assertFalse(self.load().get_onload("selling_price").error)
 
 	def test_variant_price_remains_editable_after_creation(self):
 		from erpnext.controllers.item_variant import create_variant

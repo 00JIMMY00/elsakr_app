@@ -1,0 +1,209 @@
+.stock-mobile-results {
+	display: none;
+}
+
+#page-query-report .page-form:has(> .stock-mobile-more) {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	padding: 12px;
+	direction: rtl;
+}
+
+#page-query-report .page-form:has(> .stock-mobile-more) .form-group {
+	width: 100%;
+	max-width: none;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+#page-query-report .page-form:has(> .stock-mobile-more) label {
+	display: block;
+	margin-block-end: 4px;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+#page-query-report .page-form:has(> .stock-mobile-more) .form-control {
+	height: 44px;
+	font-size: 16px;
+	text-align: start;
+}
+
+#page-query-report .page-form:has(> .stock-mobile-more) .awesomplete > ul {
+	min-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.stock-mobile-more {
+	grid-column: 1 / -1;
+	border-block-start: 1px solid var(--border-color);
+}
+
+.stock-mobile-more > summary {
+	width: fit-content;
+	min-height: 44px;
+	padding: 12px 4px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.stock-mobile-fields {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 10px;
+}
+
+@media (max-width: 767px) {
+	#page-query-report:has(.stock-mobile-more) .page-title .title-text {
+		max-width: 68vw;
+		font-size: 18px;
+	}
+
+	#page-query-report .page-form:has(> .stock-mobile-more) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	#page-query-report .page-form:has(> .stock-mobile-more) [data-fieldname="search"] {
+		grid-column: 1 / -1;
+	}
+
+	.stock-mobile-fields {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.report-wrapper:has(> .stock-mobile-results) {
+		overflow: visible;
+		padding: 0;
+	}
+
+	.report-wrapper:has(> .stock-mobile-results) > :not(.stock-mobile-results),
+	.layout-main-section:has(.stock-mobile-results) > .report-footer {
+		display: none;
+	}
+
+	.stock-mobile-results {
+		--stock-accent: #0d6b61;
+		--stock-quantity-ink: #0c584d;
+		--stock-quantity-bg: #e0f4ee;
+		--stock-negative-ink: #a12632;
+		--stock-negative-bg: #fce8eb;
+		display: block;
+		background: var(--bg-color);
+		padding: 4px 0 12px;
+		overflow-wrap: anywhere;
+	}
+
+	[data-theme="dark"] .stock-mobile-results {
+		--stock-accent: #7ed4c1;
+		--stock-quantity-ink: #a2e5d4;
+		--stock-quantity-bg: #163b35;
+		--stock-negative-ink: #ffb8bc;
+		--stock-negative-bg: #49262e;
+	}
+
+	.stock-mobile-count {
+		margin: 8px 4px;
+		color: var(--text-muted);
+		font-size: 13px;
+	}
+
+	.stock-mobile-cards {
+		display: grid;
+		gap: 10px;
+	}
+
+	.stock-mobile-card {
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 14px;
+		padding: 12px;
+	}
+
+	.stock-mobile-card > header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(72px, auto);
+		align-items: start;
+		gap: 12px;
+	}
+
+	.stock-mobile-card a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.stock-mobile-card h3 {
+		font-size: 17px;
+		line-height: 1.4;
+		margin: 4px 0 0;
+	}
+
+	.stock-mobile-size {
+		color: var(--stock-accent);
+		font-size: 13px;
+		font-weight: 700;
+	}
+
+	.stock-mobile-qty {
+		display: grid;
+		max-width: 115px;
+		gap: 1px;
+		border-radius: 10px;
+		padding: 6px 8px;
+		text-align: center;
+		color: var(--stock-quantity-ink);
+		background: var(--stock-quantity-bg);
+		font-size: 12px;
+	}
+
+	.stock-mobile-qty strong {
+		font-size: 19px;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stock-mobile-qty-negative {
+		color: var(--stock-negative-ink);
+		background: var(--stock-negative-bg);
+	}
+
+	.stock-mobile-warehouse {
+		margin-block: 10px 8px;
+		font-size: 13px;
+	}
+
+	.stock-mobile-warehouse span {
+		color: var(--text-muted);
+		margin-inline-end: 8px;
+	}
+
+	.stock-mobile-prices {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px;
+		margin: 0;
+		padding-block-start: 8px;
+		border-block-start: 1px solid var(--border-color);
+	}
+
+	.stock-mobile-prices dt {
+		color: var(--text-muted);
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.stock-mobile-prices dd {
+		margin: 2px 0 0;
+		font-size: 15px;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.stock-mobile-next {
+		width: 100%;
+		min-height: 44px;
+		margin-block-start: 10px;
+	}
+}

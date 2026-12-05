@@ -1,5 +1,21 @@
 # Elsakr client updates
 
+## 2026-12-05 — Mobile stock-size search
+
+Open **البحث عن مخزون المقاسات للجوال** in the Operations stock section. Each
+phone-sized card shows the item, size, warehouse, stock quantity, unit, and both
+prices when available. Search by item or size, or select a size and warehouse.
+Company, Item, and Selling Price List are under **فلاتر إضافية**. Available on
+the development site. The production release is pending.
+
+## 2026-11-21 — Stock Size Search filters and selling price dates
+
+Saved copies of Stock Size Search honor supplied size and warehouse filters.
+When replacing a general selling price, set the older record's **Valid Upto**
+before the new price starts. Item Price rejects new overlapping periods for
+the same item, selling list, and stock unit. Existing records can be corrected
+in Item Price. The changes are local and await production release.
+
 ## 2026-11-16 — WhatsApp app installation
 
 The previous deployment rolled back after the WhatsApp app installer could not

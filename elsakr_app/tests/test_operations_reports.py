@@ -235,6 +235,26 @@ class TestOperationsReports(unittest.TestCase):
 		self.assertEqual([r.warehouse for r in stock(filters)[1]], [warehouses[0]])
 		self.assertEqual(stock({**filters, "warehouse": warehouses[1]})[1], [])
 
+	def test_saved_stock_report_respects_supplied_filters(self):
+		from elsakr_app.report_filters import run
+
+		report = frappe.get_doc(
+			{
+				"doctype": "Report",
+				"report_name": f"{self.prefix} Stock Size",
+				"ref_doctype": "Stock Ledger Entry",
+				"report_type": "Custom Report",
+				"reference_report": "Stock Size Search",
+				"is_standard": "No",
+				"json": frappe.as_json({"filters": {"company": self.company}}),
+			}
+		).insert()
+		default = run(report.name, {"company": self.company})
+		self.assertEqual(default["custom_filters"], {"company": self.company})
+		explicit = run(report.name, {"company": self.company, "search": self.prefix})
+		self.assertNotIn("custom_filters", explicit)
+		self.assertEqual(explicit["result"], [])
+
 	def test_guest_and_unpermitted_company_are_rejected(self):
 		for execute in (stock, sales, purchases):
 			with self.assertRaises(frappe.PermissionError):

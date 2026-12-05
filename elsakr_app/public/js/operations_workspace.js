@@ -49,6 +49,7 @@
 			tone: "amber",
 			items: [
 				"Stock Size Search",
+				"Stock Size Search Mobile",
 				"Stock Balance",
 				"Stock Ledger",
 				"Stock Entry",

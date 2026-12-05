@@ -1,5 +1,30 @@
 # Progress
 
+## 2026-12-05 — Add mobile Stock Size Search (Development)
+
+- Added a separate report with Arabic stock cards, touch-sized filters, and
+  progressive result display. It uses the desktop report's stock and price
+  calculation. Added its shortcut to the stock section of Operations.
+- Applied the report and Workspace setup on `elsakr-dev2.arab-erp.com`.
+  Chrome verified navigation from Operations, filtered rows and columns
+  matching the desktop report, empty search, and the native desktop view.
+  At 320 px and 390 px, results and filters fit without horizontal scrolling.
+  A synthetic 30-row browser check verified the additional-results button,
+  negative quantities, missing selling prices, and opening the export dialog.
+  All five focused operations report tests and the changed-file checks passed.
+- Production release is pending.
+
+## 2026-11-21 — Stock Size Search filters and selling price overlap prevention
+
+- Saved Stock Size Search copies keep supplied stock filters when a request
+  also asks for saved defaults. Item Price validation blocks new overlaps in
+  general stock-unit selling prices and allows narrowing existing periods.
+- Migrated `elsakr-dev2.arab-erp.com`. All 16 focused database tests passed,
+  including saved-report filters, duplicate-price rejection and correcting an
+  existing overlap.
+- Production release remains pending. Existing production price periods were
+  left in place.
+
 ## 2026-11-16 — Verify the WhatsApp app installation (Production)
 
 - Deployed: GitHub Actions run `43948152184` built the image and released

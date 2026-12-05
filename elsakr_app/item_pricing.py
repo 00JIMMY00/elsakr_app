@@ -1,11 +1,12 @@
 """Expose native selling Item Prices on saved Item forms."""
 
 import math
+from datetime import date
 
 import frappe
 from frappe import _
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
-from frappe.utils import flt, nowdate
+from frappe.utils import flt, getdate, nowdate
 
 
 def setup_item_pricing():
@@ -17,6 +18,60 @@ def setup_item_pricing():
 	):
 		make_property_setter("Item", "standard_rate", prop, value, kind)
 	frappe.clear_cache(doctype="Item")
+
+
+def validate_selling_price_dates(doc, method=None):
+	if not is_general_selling_price(doc):
+		return
+	stock_uom = frappe.get_cached_value("Item", doc.item_code, "stock_uom")
+	stock_units = (None, "", stock_uom)
+	if doc.uom not in stock_units:
+		return
+
+	start, end = price_date_range(doc)
+	previous = doc.get_doc_before_save()
+	if (
+		previous
+		and is_general_selling_price(previous)
+		and previous.item_code == doc.item_code
+		and previous.price_list == doc.price_list
+		and previous.uom in stock_units
+	):
+		old_start, old_end = price_date_range(previous)
+		if old_start <= start <= end <= old_end:
+			return
+
+	# Serialize competing inserts for this Item and read the current price rows.
+	frappe.db.get_value("Item", doc.item_code, "name", for_update=True)
+	prices = frappe.db.get_values(
+		"Item Price",
+		{"item_code": doc.item_code, "price_list": doc.price_list, "name": ["!=", doc.name or ""]},
+		["selling", "uom", "customer", "supplier", "batch_no", "packing_unit", "valid_from", "valid_upto"],
+		as_dict=True,
+		for_update=True,
+	)
+	for price in prices:
+		if is_general_selling_price(price) and price.uom in stock_units:
+			other_start, other_end = price_date_range(price)
+			if start <= other_end and other_start <= end:
+				frappe.throw(
+					_(
+						"Selling price dates overlap for this Item and Price List. End the earlier price before the later price starts."
+					)
+				)
+
+
+def is_general_selling_price(price):
+	return price.selling and not (
+		price.customer or price.supplier or price.batch_no or flt(price.packing_unit) > 1
+	)
+
+
+def price_date_range(price):
+	return (
+		getdate(price.valid_from) if price.valid_from else date.min,
+		getdate(price.valid_upto) if price.valid_upto else date.max,
+	)
 
 
 def price_context(doc):

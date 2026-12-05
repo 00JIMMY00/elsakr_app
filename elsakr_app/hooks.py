@@ -49,6 +49,7 @@ doc_events["Item"] = {
 	],
 	"on_update": "elsakr_app.item_pricing.save_selling_price",
 }
+doc_events["Item Price"] = {"validate": "elsakr_app.item_pricing.validate_selling_price_dates"}
 
 doctype_js = {
 	"Payment Entry": "public/js/payment_entry.js",
@@ -65,6 +66,7 @@ override_doctype_class = {
 }
 override_whitelisted_methods = {
 	"frappe.desk.query_report.get_script": "elsakr_app.report_filters.get_script",
+	"frappe.desk.query_report.run": "elsakr_app.report_filters.run",
 }
 
 # Apps

@@ -329,6 +329,9 @@ list, date, and unit. Customer/POS price lists, special customer prices, and
 pricing rules can produce a different final Rate. Existing invoices keep their
 rates. Multiple active general prices or quantity-specific prices must be
 managed under **Item Price**. Normal Item Price permissions apply.
+For a replacement general stock-unit selling price, end the previous price
+before the replacement starts. Item Price validation rejects new overlapping
+periods. Existing overlapping records can be corrected in Item Price.
 
 Applied on `elsakr-dev2.arab-erp.com`; reload Desk to load the field changes.
 Production deployment is pending; installation/migration applies the metadata.
@@ -351,6 +354,15 @@ selected/default company. Search accepts part of an item code, item name, or siz
 exact Size and Item filters can be combined. Zero balances are hidden; negative
 balances remain visible. This is current physical stock, not historical or
 reserved/available stock. Quantities in different units are not totaled.
+Saved copies of Stock Size Search honor supplied size, warehouse, item, search,
+and selling price list filters even when the request asks for saved defaults.
+
+On a phone, open **البحث عن مخزون المقاسات للجوال** from the Operations stock
+card. The mobile report uses the same stock and price calculations and shows each
+item/warehouse balance on an Arabic card. Search, Size, and Warehouse are visible
+at the top. Expand **فلاتر إضافية** for Company, Item, and Selling Price List.
+Use **عرض المزيد** to see more matches. On wider screens the mobile report shows
+the native table, with the standard report actions available on both layouts.
 
 Daily Sales Summary shows Date, Invoice, Customer, Customer Name, Invoice Total,
 Outstanding Amount, and Status. Both dates default dynamically to today. Use the

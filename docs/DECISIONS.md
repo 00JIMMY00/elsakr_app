@@ -2,6 +2,26 @@
 
 Record lasting choices here. Add a new dated entry when a choice changes; keep the earlier entry for history.
 
+## 2026-12-05 — Give mobile stock search its own report
+
+Register Stock Size Search Mobile as a standard Script Report backed by the
+same stock search implementation. This keeps balances, prices, and data
+permissions aligned while allowing a touch-friendly card layout and keeping
+Frappe's native report actions. Operations setup adds the shortcut to the
+installed Workspace so site-managed shortcut targets are preserved.
+
+## 2026-11-21 — Keep stock search filters and prevent new selling-price overlaps
+
+Use supplied stock search filters on saved copies of Stock Size Search even
+when the report request opts into saved defaults. Leave company-only and
+unfiltered requests on Frappe's saved-default path.
+
+Reject new overlapping general stock-unit selling price periods through Item
+Price validation. The report and Item form both require one applicable general
+price. Leave existing records in place and allow users to narrow old periods
+through Item Price. The rule also covers a blank UOM because it applies to the
+stock unit in ERPNext's price lookup.
+
 ## 2026-11-16 — Refresh the Frappe module map before installing new apps
 
 The rollout runs a separate site `clear-cache` command before each `install-app`.
