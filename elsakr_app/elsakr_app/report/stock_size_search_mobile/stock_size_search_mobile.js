@@ -12,12 +12,10 @@
 	const moreFilters = ["company", "item_code", "selling_price_list"];
 	const pageSize = 24;
 	const escape = (value) => frappe.utils.escape_html(String(value));
-	const link = (doctype, value) =>
-		value
-			? `<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(value)}"><bdi>${escape(
-					value,
-				)}</bdi></a>`
-			: "—";
+	const itemLink = (value, itemCode) => {
+		const label = `<bdi>${escape(value ?? "")}</bdi>`;
+		return itemCode ? frappe.utils.get_form_link("Item", itemCode, true, label) : label;
+	};
 	const price = (row, type) => {
 		const value = row[`${type}_price`];
 		return value == null
@@ -75,16 +73,16 @@
 		return `<article class="stock-mobile-card">
 			<header>
 				<div>
-					<div class="stock-mobile-size">${link("Item Size", row.custom_size)}</div>
-					<h3><bdi>${escape(row.item_name)}</bdi></h3>
+					<div class="stock-mobile-size"><bdi>${escape(row.custom_size || "—")}</bdi></div>
+					<h3>${itemLink(row.item_name, row.item_code)}</h3>
 				</div>
 				<div class="stock-mobile-qty ${quantityClass}">
 					<span>الكمية</span>
 					<strong><bdi>${escape(frappe.format(row.actual_qty, { fieldtype: "Float" }, { inline: true }))}</bdi></strong>
-					${row.stock_uom ? link("UOM", row.stock_uom) : ""}
+					<bdi>${escape(row.stock_uom || "")}</bdi>
 				</div>
 			</header>
-			<div class="stock-mobile-warehouse"><span>المخزن</span>${link("Warehouse", row.warehouse)}</div>
+			<div class="stock-mobile-warehouse"><span>المخزن</span><bdi>${escape(row.warehouse)}</bdi></div>
 			<dl class="stock-mobile-prices">
 				<div><dt>سعر البيع</dt><dd><bdi>${price(row, "selling")}</bdi></dd></div>
 				<div><dt>سعر الشراء (متوسط متحرك)</dt><dd><bdi>${price(row, "buying")}</bdi></dd></div>
@@ -156,9 +154,17 @@
 		onload: setupFilters,
 		after_datatable_render: renderCards,
 		formatter(value, row, column, data, defaultFormatter) {
-			return column.fieldname === "selling_price" && data?.selling_price == null
-				? ""
-				: defaultFormatter(value, row, column, data);
+			switch (column.fieldname) {
+				case "item_name":
+					return itemLink(value, data?.item_code);
+				case "custom_size":
+				case "warehouse":
+				case "stock_uom":
+					return escape(value ?? "");
+				case "selling_price":
+					if (data?.selling_price == null) return "";
+			}
+			return defaultFormatter(value, row, column, data);
 		},
 	};
 })();

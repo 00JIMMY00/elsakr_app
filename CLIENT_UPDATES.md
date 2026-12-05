@@ -4,7 +4,8 @@
 
 Open **البحث عن مخزون المقاسات للجوال** in the Operations stock section. Each
 phone-sized card shows the item, size, warehouse, stock quantity, unit, and both
-prices when available. Search by item or size, or select a size and warehouse.
+prices when available. Tap the item name to open its record. Size, warehouse,
+and unit appear as plain text. Search by item or size, or select a size and warehouse.
 Company, Item, and Selling Price List are under **فلاتر إضافية**. Available on
 the development site. The production release is pending.
 

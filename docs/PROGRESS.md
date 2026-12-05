@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-05 — Link item names in the mobile stock report (Development)
+
+- Made the item name open its Item record in both the report cards and the
+  wide-screen table. Size, warehouse, and stock unit display as plain text.
+- Verified on `elsakr-dev2.arab-erp.com` that tapping an item name at 390 px
+  opens the matching Item record and that the 1280 px table only links item
+  names. JavaScript syntax, formatting, lint, and diff whitespace checks passed.
+- Production release is pending.
+
 ## 2026-12-05 — Add mobile Stock Size Search (Development)
 
 - Added a separate report with Arabic stock cards, touch-sized filters, and

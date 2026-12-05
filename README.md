@@ -363,6 +363,8 @@ item/warehouse balance on an Arabic card. Search, Size, and Warehouse are visibl
 at the top. Expand **فلاتر إضافية** for Company, Item, and Selling Price List.
 Use **عرض المزيد** to see more matches. On wider screens the mobile report shows
 the native table, with the standard report actions available on both layouts.
+Select an item name to open its Item record. Size, warehouse, and stock unit
+appear as plain text.
 
 Daily Sales Summary shows Date, Invoice, Customer, Customer Name, Invoice Total,
 Outstanding Amount, and Status. Both dates default dynamically to today. Use the
